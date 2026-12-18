@@ -474,7 +474,33 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div></div></details><details class="query-card" id="sample-14-projects-plan"><summary>14. Projects by plan</summary><div class="detail"><p>Project has a direct PlanId field, so use a direct filter.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ProjectsByPlan($planId: Int!, $first: Int!, $after: String) {
+}</code></pre></div></div></details><details class="query-card" id="sample-14a-entity-types"><summary>14. Entity types</summary><div class="detail"><p>Entity types are reference records that say what kind of entity a record is: for example a sector, a global cluster or a global sub-sector, a field cluster, or a logframe level such as an objective or activity. Other records point to them through <code>EntityTypeId</code> or an <code>entityType</code> relationship. Use this query to list every entity type and its Id, then use those Ids to read or filter other records.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query EntityTypes {
+  entityTypes {
+    items {
+      Id
+      Name
+    }
+  }
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-14b-metric-types"><summary>15. Metric types</summary><div class="detail"><p>Metric types say what a numeric value measures, for example Total population or People in Need. Prioritized metric types are also included. Use this query to list every metric type with its Id, name and other name.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query MetricTypes {
+  metricTypes {
+    items {
+      Id
+      Name
+      OtherName
+    }
+  }
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-29-global-cluster-sectors"><summary>16. Global Cluster Sectors</summary><div class="detail"><p>The legacy system had only sectors. There are now two more global coordination levels: global clusters and global sub-sectors. Legacy data links only to sectors; new data can link to any of these three levels.</p><p>The <code>sectors</code> collection now holds three kinds of record: sectors, global clusters and global sub-sectors. Each record&rsquo;s <code>entityType</code> tells you which kind it is. This query lists every record with its entity type, so you can see what each Id represents.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query GlobalClusterSectors {
+  sectors {
+    items {
+      Id
+      Name
+      entityType {
+        Id
+        Name
+      }
+    }
+  }
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-14-projects-plan"><summary>17. Projects by plan</summary><div class="detail"><p>Project has a direct PlanId field, so use a direct filter.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ProjectsByPlan($planId: Int!, $first: Int!, $after: String) {
   projects(first: $first, after: $after, filter: { PlanId: { eq: $planId } }, orderBy: { Id: ASC }) {
     items { Id Name ProjectCode PlanId IsPublished CurrentRequestedFunds }
     hasNextPage
@@ -484,7 +510,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div></div></details><details class="query-card" id="sample-15-sectors-plan"><summary>15. Sectors by plan</summary><div class="detail"><p>Find global sectors connected to field clusters in a selected plan.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query SectorsByPlan($planId: Int!, $first: Int!, $after: String) {
+}</code></pre></div></div></details><details class="query-card" id="sample-15-sectors-plan"><summary>18. Sectors by plan</summary><div class="detail"><p>Find global sectors connected to field clusters in a selected plan.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query SectorsByPlan($planId: Int!, $first: Int!, $after: String) {
   sectors(
     first: $first
     after: $after
@@ -499,7 +525,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>EntityTypeId 10 identifies field clusters in the supplied documentation. This returns global sectors, not the local cluster names.</p></div></div></details><details class="query-card" id="sample-16-field-clusters"><summary>16. Field clusters and their global sectors</summary><div class="detail"><p>Return plan-level names and follow sector to their global reference records.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query FieldClustersByPlan($planId: Int!, $first: Int!, $after: String) {
+}</code></pre></div><div class="callout"><p>EntityTypeId 10 identifies field clusters in the supplied documentation. This returns global sectors, not the local cluster names.</p></div></div></details><details class="query-card" id="sample-16-field-clusters"><summary>19. Field clusters and their global sectors</summary><div class="detail"><p>Return plan-level names and follow sector to their global reference records.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query FieldClustersByPlan($planId: Int!, $first: Int!, $after: String) {
   coordinationEntities(
     first: $first
     after: $after
@@ -524,7 +550,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>A field cluster may link to more than one global sector. Do not assign its total to each sector automatically.</p></div></div></details><details class="query-card" id="sample-17-coordination-project"><summary>17. Coordination entities by project</summary><div class="detail"><p>Use a relationship filter to find coordination entities connected to a project.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query CoordinationEntitiesByProject($projectId: Int!, $first: Int!, $after: String) {
+}</code></pre></div><div class="callout"><p>A field cluster may link to more than one global sector. Do not assign its total to each sector automatically.</p></div></div></details><details class="query-card" id="sample-17-coordination-project"><summary>20. Coordination entities by project</summary><div class="detail"><p>Use a relationship filter to find coordination entities connected to a project.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query CoordinationEntitiesByProject($projectId: Int!, $first: Int!, $after: String) {
   coordinationEntities(
     first: $first
     after: $after
@@ -539,7 +565,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "projectId": 12345,
   "first": 20,
   "after": null
-}</code></pre></div></div></details><details class="query-card" id="sample-18-organizations-name"><summary>18. Organizations by name</summary><div class="detail"><p>Search within Name. Replace OCHA with the text you need.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query OrganizationsByName($name: String!, $first: Int!, $after: String) {
+}</code></pre></div></div></details><details class="query-card" id="sample-18-organizations-name"><summary>21. Organizations by name</summary><div class="detail"><p>Search within Name. Replace OCHA with the text you need.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query OrganizationsByName($name: String!, $first: Int!, $after: String) {
   organizations(
     first: $first
     after: $after
@@ -554,7 +580,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "name": "OCHA",
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>Avoid an empty name search, which can match many rows. Text matching follows the service’s database settings.</p></div></div></details><details class="query-card" id="sample-19-organizations-or"><summary>19. Organizations by name OR ID</summary><div class="detail"><p>A row qualifies when either its name contains OCHA or its ID equals 123.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query OrganizationsNameOrId {
+}</code></pre></div><div class="callout"><p>Avoid an empty name search, which can match many rows. Text matching follows the service’s database settings.</p></div></div></details><details class="query-card" id="sample-19-organizations-or"><summary>22. Organizations by name OR ID</summary><div class="detail"><p>A row qualifies when either its name contains OCHA or its ID equals 123.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query OrganizationsNameOrId {
   organizations(
     first: 20
     filter: { or: [ { Name: { contains: "OCHA" } }, { Id: { eq: 123 } } ] }
@@ -564,7 +590,7 @@ check their dimensions and metric context before combining them.</code></pre></d
     hasNextPage
     endCursor
   }
-}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-20-plan-requirements"><summary>20. Plan requirement rows</summary><div class="detail"><p>Return original and current total cost rows owned directly by a plan. Read the Requirements and results section before combining these values.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlanRequirementRows($planId: Int!, $first: Int!, $after: String) {
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-20-plan-requirements"><summary>23. Plan requirement rows</summary><div class="detail"><p>Return original and current total cost rows owned directly by a plan. Read the Requirements and results section before combining these values.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlanRequirementRows($planId: Int!, $first: Int!, $after: String) {
   attachmentFacts(
     first: $first
     after: $after
@@ -596,7 +622,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>Keep AttachmentId and MetricTypeId when selecting revisions. An absent state 2 can fall back to state 1 for the same metric; zero is a value, not an absent row.</p></div></div></details><details class="query-card" id="sample-21-requirements-year"><summary>21. Plan requirements by year</summary><div class="detail"><p>Retrieve cost facts using their plan’s period relationship. This flat result is easier to page than several nested fact collections.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query RequirementRowsByYear($year: Int!, $first: Int!, $after: String) {
+}</code></pre></div><div class="callout"><p>Keep AttachmentId and MetricTypeId when selecting revisions. An absent state 2 can fall back to state 1 for the same metric; zero is a value, not an absent row.</p></div></div></details><details class="query-card" id="sample-21-requirements-year"><summary>24. Plan requirements by year</summary><div class="detail"><p>Retrieve cost facts using their plan’s period relationship. This flat result is easier to page than several nested fact collections.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query RequirementRowsByYear($year: Int!, $first: Int!, $after: String) {
   attachmentFacts(
     first: $first
     after: $after
@@ -627,7 +653,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "year": 2026,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>This finds requirement rows for plans linked to the year. Plans without matching cost facts are absent; use Plans by year for a complete plan list.</p></div></div></details><details class="query-card" id="sample-22-field-cluster-costs"><summary>22. Field-cluster cost rows</summary><div class="detail"><p>Retrieve total cost facts and their owning coordination entity. The relationship filter limits the owners to field clusters.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query FieldClusterCostRows($planId: Int!, $first: Int!, $after: String) {
+}</code></pre></div><div class="callout"><p>This finds requirement rows for plans linked to the year. Plans without matching cost facts are absent; use Plans by year for a complete plan list.</p></div></div></details><details class="query-card" id="sample-22-field-cluster-costs"><summary>25. Field-cluster cost rows</summary><div class="detail"><p>Retrieve total cost facts and their owning coordination entity. The relationship filter limits the owners to field clusters.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query FieldClusterCostRows($planId: Int!, $first: Int!, $after: String) {
   attachmentFacts(
     first: $first
     after: $after
@@ -666,7 +692,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "planId": 1202,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>SectorId may be null on total rows. These are cluster totals; the SectorId field alone is not a complete sector-attribution rule.</p></div></div></details><details class="query-card" id="sample-23-reported-results"><summary>23. Reported result rows by attachment</summary><div class="detail"><p>MeasurementFact contains reported values. Follow measurement to its reporting period.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ReportedResults($attachmentId: Int!, $first: Int!, $after: String) {
+}</code></pre></div><div class="callout"><p>SectorId may be null on total rows. These are cluster totals; the SectorId field alone is not a complete sector-attribution rule.</p></div></div></details><details class="query-card" id="sample-23-reported-results"><summary>26. Reported result rows by attachment</summary><div class="detail"><p>MeasurementFact contains reported values. Follow measurement to its reporting period.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ReportedResults($attachmentId: Int!, $first: Int!, $after: String) {
   measurementFacts(
     first: $first
     after: $after
@@ -694,7 +720,7 @@ check their dimensions and metric context before combining them.</code></pre></d
   "attachmentId": 123,
   "first": 20,
   "after": null
-}</code></pre></div><div class="callout"><p>Replace 123 with an AttachmentId returned by a requirement query or an attachments query. This example returns all matching reporting periods, not a computed latest value.</p></div></div></details><details class="query-card" id="sample-24-reference-meaning"><summary>24. Metric types and revision states</summary><div class="detail"><p>Resolve numeric classification IDs using reference collections.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ReferenceMeanings {
+}</code></pre></div><div class="callout"><p>Replace 123 with an AttachmentId returned by a requirement query or an attachments query. This example returns all matching reporting periods, not a computed latest value.</p></div></div></details><details class="query-card" id="sample-24-reference-meaning"><summary>27. Metric types and revision states</summary><div class="detail"><p>Resolve numeric classification IDs using reference collections.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query ReferenceMeanings {
   metricTypes(first: 20, orderBy: { Id: ASC }) {
     items { Id Name Description }
     hasNextPage
@@ -705,23 +731,66 @@ check their dimensions and metric context before combining them.</code></pre></d
     hasNextPage
     endCursor
   }
-}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p><div class="callout"><p>These two collections page independently. Use a separate request for either collection if more rows remain.</p></div></div></details><details class="query-card" id="sample-25-plan-id-list"><summary>25. Plans by a list of IDs</summary><div class="detail"><p>The in operator accepts several IDs.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlansByIds {
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p><div class="callout"><p>These two collections page independently. Use a separate request for either collection if more rows remain.</p></div></div></details><details class="query-card" id="sample-25-plan-id-list"><summary>28. Plans by a list of IDs</summary><div class="detail"><p>The in operator accepts several IDs.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlansByIds {
   plans(first: 10, filter: { Id: { in: [1202, 1263] } }, orderBy: { Id: ASC }) {
     items { Id Name PlanCode }
     hasNextPage
     endCursor
   }
-}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-26-locations-null"><summary>26. Locations without a parent</summary><div class="detail"><p>Use isNull to find missing values. This does not by itself mean the location is a country.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query LocationsWithoutParent {
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-26-locations-null"><summary>29. Locations without a parent</summary><div class="detail"><p>Use isNull to find missing values. This does not by itself mean the location is a country.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query LocationsWithoutParent {
   locations(first: 20, filter: { ParentId: { isNull: true } }, orderBy: { Id: ASC }) {
     items { Id Name AdminLevel ParentId }
     hasNextPage
     endCursor
   }
-}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-28-aliases"><summary>28. Rename response fields with aliases</summary><div class="detail"><p>Aliases change the names in the JSON response, not the names in the schema.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlanAliases {
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-28-aliases"><summary>31. Rename response fields with aliases</summary><div class="detail"><p>Aliases change the names in the JSON response, not the names in the schema.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query PlanAliases {
   plans(first: 1, filter: { Id: { eq: 1202 } }) {
     items { planId: Id planName: Name }
   }
-}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details></section></section><section class="chapter" id="use-api"><header class="chapter-head"><div class="chapter-number">08</div><div><h2>Use the API in applications</h2><p>Send authenticated GraphQL requests from Postman or code, handle errors, and plan your API usage.</p></div></header><section class="subsection"><h3>Request format</h3><div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>HTTP method</td><td><code>POST</code></td></tr><tr><td>Endpoint</td><td><code class="endpoint">https://api.humanitarianaction.info/graphql/v1</code></td></tr><tr><td>Content-Type</td><td><code>application/json</code></td></tr><tr><td>Subscription header</td><td><code>Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY</code></td></tr><tr><td>Body</td><td>A JSON object with a GraphQL <code>query</code> string and a <code>variables</code> object</td></tr></tbody></table></div><p>Use either active subscription key from Profile. Portal Entra ID sign-in does not mean your application must obtain a Fabric token. For this documented gateway route, send the APIM subscription key.</p><div class="code-block"><div class="code-head"><span>Complete JSON request body</span><button aria-label="Copy Complete JSON request body" class="copy" type="button">Copy</button></div><pre data-language="json"><code>{
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p></div></details><details class="query-card" id="sample-30-gho-data"><summary>32. GHO Data</summary><div class="detail"><p>Use this query to extract GHO data. You can filter it by plan, sector, year and other fields. The metric type tells you what each value is, for example People in Need (PiN) or Prioritized.</p><div class="code-block"><div class="code-head"><span>GraphQL query</span><button aria-label="Copy GraphQL query" class="copy" type="button">Copy</button></div><pre data-language="graphql"><code>query GhoData {
+  ghoFacts(first: 10) {
+    items {
+      operation {
+        Id
+        Name
+      }
+      plan {
+        Id
+        Name
+      }
+      year: period {
+        Id
+        Name
+      }
+      country: location {
+        Id
+        Name
+      }
+      sector {
+        Id
+        Name
+        entityType {
+          Id
+          Name
+        }
+      }
+      aggregationType {
+        Id
+        Name
+      }
+      revisionState {
+        Id
+        Name
+      }
+      metricType {
+        Id
+        Name
+      }
+      AsOfDate
+      ValueNum
+    }
+  }
+}</code></pre></div><p class="muted">No variables required. Use an empty Variables box or <code>{}</code>.</p><div class="callout"><p>The revision state is important. The same plan, cluster and metric can have several records with different revision states. When there is more than one, use the value from the highest-priority state in this order: <strong>Current</strong> first; if there is none, <strong>Plan Original</strong>; then <strong>GHO Update</strong>; and finally <strong>GHO Original</strong>.</p></div><div class="table-wrap"><table><thead><tr><th>Id</th><th>Name</th><th>ReferenceCode</th></tr></thead><tbody><tr><td>2</td><td>Current</td><td>PLR</td></tr><tr><td>1</td><td>PlanOriginal</td><td>PLO</td></tr><tr><td>3</td><td>GHO Original</td><td>GHO</td></tr></tbody></table></div></div></details></section></section><section class="chapter" id="use-api"><header class="chapter-head"><div class="chapter-number">08</div><div><h2>Use the API in applications</h2><p>Send authenticated GraphQL requests from Postman or code, handle errors, and plan your API usage.</p></div></header><section class="subsection"><h3>Request format</h3><div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>HTTP method</td><td><code>POST</code></td></tr><tr><td>Endpoint</td><td><code class="endpoint">https://api.humanitarianaction.info/graphql/v1</code></td></tr><tr><td>Content-Type</td><td><code>application/json</code></td></tr><tr><td>Subscription header</td><td><code>Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY</code></td></tr><tr><td>Body</td><td>A JSON object with a GraphQL <code>query</code> string and a <code>variables</code> object</td></tr></tbody></table></div><p>Use either active subscription key from Profile. Portal Entra ID sign-in does not mean your application must obtain a Fabric token. For this documented gateway route, send the APIM subscription key.</p><div class="code-block"><div class="code-head"><span>Complete JSON request body</span><button aria-label="Copy Complete JSON request body" class="copy" type="button">Copy</button></div><pre data-language="json"><code>{
   "query": "query PlanById($planId: Int!) {\n  plans(first: 1, filter: { Id: { eq: $planId } }) {\n    items { Id Name PlanCode StartDate EndDate }\n  }\n}\n",
   "variables": {
     "planId": 1202
